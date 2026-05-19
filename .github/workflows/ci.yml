@@ -1,52 +1,34 @@
-name: CI
+name: Docker Build
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
 
 jobs:
-  build-linux-gcc:
+  build:
     runs-on: ubuntu-latest
+    
     steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: true   # Важно: загружает подмодули (GTest)
-    - name: Configure
-      run: cmake -S . -B _build -DCMAKE_INSTALL_PREFIX=_install -DBUILD_TESTS=ON
-    - name: Build
-      run: cmake --build _build
-    - name: Install
-      run: cmake --build _build --target install
-    - name: Test
-      run: cmake --build _build --target test --verbose
-
-  build-linux-clang:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: true
-    - name: Configure
-      run: cmake -S . -B _build -DCMAKE_INSTALL_PREFIX=_install -DBUILD_TESTS=ON
-      env:
-        CC: clang
-        CXX: clang++
-    - name: Build
-      run: cmake --build _build
-    - name: Install
-      run: cmake --build _build --target install
-    - name: Test
-      run: cmake --build _build --target test --verbose
-
-  build-windows:
-    runs-on: windows-latest
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        submodules: true
-    - name: Configure
-      run: cmake -S . -B _build -DCMAKE_INSTALL_PREFIX=_install -DBUILD_TESTS=ON
-    - name: Build
-      run: cmake --build _build --config Release
-    - name: Install
-      run: cmake --build _build --target install --config Release
-    - name: Test
-      run: cmake --build _build --config Release --verbose --target RUN_TESTS
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Set Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: Build Image
+      run: docker build -t logger .
+    
+    - name: Run
+      run: |
+        mkdir -p logs
+        echo -e "test1\ntest2\ntest3" | docker run -i -v "$(pwd)/logs:/home/logs" logger
+        cat logs/log.txt
+    
+    - name: Verify
+      run: |
+        grep -q "test1" logs/log.txt
+        grep -q "test2" logs/log.txt
+        grep -q "test3" logs/log.txt
+        echo "tests passed"
