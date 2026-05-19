@@ -1,0 +1,69 @@
+Execute command: [
+  `which`
+  `cmake`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "which" "cmake"
+/usr/bin/cmake
+Execute command: [
+  `cmake`
+  `--version`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "--version"
+cmake version 3.28.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Execute command: [
+  `cmake`
+  `-H.`
+  `-B/home/vadim/beebumbala/workspace/projects/lab07/_builds/default`
+  `-DCMAKE_TOOLCHAIN_FILE=/home/vadim/beebumbala/workspace/projects/lab07/tools/polly/default.cmake`
+  `-DCMAKE_INSTALL_PREFIX=/home/vadim/beebumbala/workspace/projects/lab07/_install/default`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "-H." "-B/home/vadim/beebumbala/workspace/projects/lab07/_builds/default" "-DCMAKE_TOOLCHAIN_FILE=/home/vadim/beebumbala/workspace/projects/lab07/tools/polly/default.cmake" "-DCMAKE_INSTALL_PREFIX=/home/vadim/beebumbala/workspace/projects/lab07/_install/default"
+-- [polly] Used toolchain: Default
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- [hunter] Calculating Toolchain-SHA1
+-- [hunter] Calculating Config-SHA1
+-- [hunter] HUNTER_ROOT: /home/vadim/projects/hunter
+-- [hunter] [ Hunter-ID: xxxxxxx | Toolchain-ID: fb15dbb | Config-ID: dde7d8a ]
+-- [hunter] GTEST_ROOT: /home/vadim/projects/hunter/_Base/xxxxxxx/fb15dbb/dde7d8a/Install (ver.: 1.15.2)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (7.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vadim/beebumbala/workspace/projects/lab07/_builds/default
+Execute command: [
+  `cmake`
+  `--build`
+  `/home/vadim/beebumbala/workspace/projects/lab07/_builds/default`
+  `--target`
+  `install`
+  `--`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "--build" "/home/vadim/beebumbala/workspace/projects/lab07/_builds/default" "--target" "install" "--"
+[ 25%] Building CXX object CMakeFiles/print.dir/sources/print.cpp.o
+[ 50%] Linking CXX static library libprint.a
+[ 50%] Built target print
+[ 75%] Building CXX object CMakeFiles/demo.dir/demo/main.cpp.o
+[100%] Linking CXX executable demo
+[100%] Built target demo
+Install the project...
+-- Install configuration: ""
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/bin/demo
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/lib/libprint.a
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/include
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/include/print.hpp
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/cmake/print-config.cmake
+-- Installing: /home/vadim/beebumbala/workspace/projects/lab07/_install/default/cmake/print-config-noconfig.cmake

@@ -1,0 +1,73 @@
+Execute command: [
+  `which`
+  `cmake`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "which" "cmake"
+/usr/bin/cmake
+Execute command: [
+  `cmake`
+  `--version`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "--version"
+cmake version 3.28.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+Execute command: [
+  `cmake`
+  `-H.`
+  `-B/home/vadim/beebumbala/workspace/projects/lab07/_builds/default`
+  `-DCMAKE_TOOLCHAIN_FILE=/home/vadim/beebumbala/workspace/projects/lab07/tools/polly/default.cmake`
+  `-DBUILD_TESTS=ON`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "-H." "-B/home/vadim/beebumbala/workspace/projects/lab07/_builds/default" "-DCMAKE_TOOLCHAIN_FILE=/home/vadim/beebumbala/workspace/projects/lab07/tools/polly/default.cmake" "-DBUILD_TESTS=ON"
+-- [polly] Used toolchain: Default
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- [hunter] Calculating Toolchain-SHA1
+-- [hunter] Calculating Config-SHA1
+-- [hunter] HUNTER_ROOT: /home/vadim/projects/hunter
+-- [hunter] [ Hunter-ID: xxxxxxx | Toolchain-ID: fb15dbb | Config-ID: dde7d8a ]
+-- [hunter] GTEST_ROOT: /home/vadim/projects/hunter/_Base/xxxxxxx/fb15dbb/dde7d8a/Install (ver.: 1.15.2)
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (8.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vadim/beebumbala/workspace/projects/lab07/_builds/default
+Execute command: [
+  `cmake`
+  `--build`
+  `/home/vadim/beebumbala/workspace/projects/lab07/_builds/default`
+  `--`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07]> "cmake" "--build" "/home/vadim/beebumbala/workspace/projects/lab07/_builds/default" "--"
+[ 16%] Building CXX object CMakeFiles/print.dir/sources/print.cpp.o
+[ 33%] Linking CXX static library libprint.a
+[ 33%] Built target print
+[ 50%] Building CXX object CMakeFiles/demo.dir/demo/main.cpp.o
+[ 66%] Linking CXX executable demo
+[ 66%] Built target demo
+[ 83%] Building CXX object CMakeFiles/check.dir/tests/test1.cpp.o
+[100%] Linking CXX executable check
+[100%] Built target check
+Execute command: [
+  `ctest`
+]
+[/home/vadim/beebumbala/workspace/projects/lab07/_builds/default]> "ctest"
+Test project /home/vadim/beebumbala/workspace/projects/lab07/_builds/default
+    Start 1: check
+1/1 Test #1: check ............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
